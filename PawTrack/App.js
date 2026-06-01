@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { View, ActivityIndicator } from 'react-native';
 import TabNavigator from './navigation/TabNavigator';
 import RegistroScreen from './screens/RegistroScreen';
+import AgregarAlimentoScreen from './screens/AgregarAlimentoScreen';
 
 const Stack = createStackNavigator();
 
@@ -37,11 +38,12 @@ export default function App() {
 
   return (
     <NavigationContainer>
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
-        {!tieneMascota ? (
-          <Stack.Screen name="Registro" component={RegistroScreen} />
-        ) : null}
+      <Stack.Navigator
+        initialRouteName={tieneMascota ? 'Inicio' : 'Registro'}
+        screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="Registro" component={RegistroScreen} />
         <Stack.Screen name="Inicio" component={TabNavigator} />
+        <Stack.Screen name="AgregarAlimento" component={AgregarAlimentoScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
